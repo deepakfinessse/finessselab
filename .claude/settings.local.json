@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"/Users/ritiksoni/Downloads/pdfcrowd.pdf\" \"/Users/ritiksoni/Downloads/Finessse PM.pdf\"; ls -la \"/Users/ritiksoni/Downloads/The Lab || Finessse\" 2>/dev/null | head -50)",
+      "Bash(python3 -c \"import pypdf; print\\('pypdf ok'\\)\")",
+      "Bash(python3 -c \"import Quartz; print\\('quartz ok'\\)\")",
+      "Bash(pip install *)",
+      "Bash(python3 -c ' *)",
+      "Bash(npm -v)",
+      "Bash(npm ping *)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm i *)",
+      "Bash(perl -0pi -e \"s/const visible = useStore\\\\\\(\\\\\\(s\\\\\\) => s\\\\.visibleTasks\\\\\\(\\\\\\)\\\\\\)/const visible = useVisibleTasks\\(\\)/\" src/views/Board.tsx)",
+      "Bash(perl -0pi -e \"s/const tasks = useStore\\\\\\(\\\\\\(s\\\\\\) => s\\\\.visibleTasks\\\\\\(\\\\\\)\\\\\\)/const tasks = useVisibleTasks\\(\\)/\" src/views/Timeline.tsx src/views/Heatmap.tsx)",
+      "Bash(perl -0pi -e \"s/import \\\\{ useCtx, useStore \\\\} from '\\\\@\\\\/lib\\\\/store'/import { useCtx, useStore, useVisibleTasks } from '\\\\@\\\\/lib\\\\/store'/\" src/views/Board.tsx src/views/Timeline.tsx)",
+      "Bash(perl -0pi -e \"s/import \\\\{ useStore \\\\} from '\\\\@\\\\/lib\\\\/store'/import { useStore, useVisibleTasks } from '\\\\@\\\\/lib\\\\/store'/\" src/views/Heatmap.tsx)",
+      "Bash(perl -0pi -e \"s/const tasks = useStore\\\\\\(\\\\\\(s\\\\\\) => s\\\\.tasks\\\\.filter\\\\\\(\\\\\\(t\\\\\\) => !t\\\\.archived\\\\\\)\\\\\\)/const tasks = useCtx\\(\\).tasks/\" src/views/Reports.tsx src/views/Projects.tsx)",
+      "Bash(grep -n '\"\\\\${[a-zA-Z.\\\\[\\\\]0-9]*title}\"' src/lib/ai.ts)",
+      "Bash(perl -i -pe 's/\"\\\\$\\\\{\\(worst\\\\.title|slipping\\\\[0\\\\]\\\\.t\\\\.title|movable\\\\.title|dupes\\\\[0\\\\]\\\\.a\\\\.title|dupes\\\\[0\\\\]\\\\.b\\\\.title|task\\\\.title\\)\\\\}\"/\\\\x{201C}\\\\${$1}\\\\x{201D}/g' src/lib/ai.ts)",
+      "Bash(grep -n '“\\\\${' src/lib/ai.ts)",
+      "Bash(python3 \"/private/tmp/claude-501/-Users-ritiksoni-Downloads-The-Lab----Finessse/7505191a-e389-4645-a436-09e07b2b461d/scratchpad/fixenc.py\" src/lib/ai.ts)",
+      "Bash(python3 -)",
+      "Bash(node -e \"import\\('./tailwind.config.js'\\).then\\(m=>console.log\\(JSON.stringify\\(Object.keys\\(m.default.theme.extend.colors\\)\\), m.default.theme.extend.colors.bone\\)\\).catch\\(e=>console.error\\('ERR',e.message\\)\\)\")",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code} in %{time_total}s\\\\n\" http://localhost:5173)",
+      "Bash(curl -s http://localhost:5173)"
+    ]
+  }
+}

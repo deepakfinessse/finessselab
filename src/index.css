@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  THE LAB — surface system.
+
+  Matte, not glossy. Everything is one of four surfaces stacked on near-black, separated by
+  hairlines rather than shadows. Colour appears only where it carries state; the rest of the
+  interface is greyscale so the indicators actually mean something.
+*/
+
+@layer base {
+  :root {
+    --bg: #08080a;
+    --ink-900: #0c0c0f;
+    --ink-850: #111114;
+    --ink-800: #16161a;
+
+    --line: rgba(255, 255, 255, 0.062);
+    --line-strong: rgba(255, 255, 255, 0.11);
+
+    /* Four text levels. The dimmest is still legible on this ground — hierarchy comes from
+       size and weight first, opacity only as a light touch on top. */
+    --text: #ffffff;
+    --text-2: rgba(255, 255, 255, 0.86);
+    --text-3: rgba(255, 255, 255, 0.68);
+    --text-4: rgba(255, 255, 255, 0.52);
+
+    --signature: #7fbfa8;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'ss01' 1, 'cv05' 1;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.011em;
+    overscroll-behavior: none;
+  }
+
+  /* A single, very low ambient wash. No coloured mesh — the old build had too much. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(120vw 70vh at 50% -25%, rgba(255, 255, 255, 0.045), transparent 68%),
+      radial-gradient(60vw 40vh at 92% 108%, rgba(127, 191, 168, 0.05), transparent 70%);
+  }
+
+  /* Fine grain keeps large flat blacks from banding. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: rgba(237, 237, 239, 0.18);
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-4);
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.32;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── Surfaces ─────────────────────────────────────────────────
+     .card     the workhorse container
+     .card-2   a card sitting inside another card
+     .veil     floating chrome (nav, sheets, popovers) — the only blurred layer
+     .inset    a recessed well for lists and inputs                            */
+
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.042) 0%, rgba(255, 255, 255, 0.016) 42%, rgba(255, 255, 255, 0.011) 100%);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+  }
+
+  /* Hairline that catches light along the top edge, like a milled panel. */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16) 18%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.14) 82%, transparent);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .card-2 {
+    background: rgba(255, 255, 255, 0.028);
+    border: 1px solid rgba(255, 255, 255, 0.045);
+    border-radius: 16px;
+  }
+
+  .inset {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+  }
+
+  .veil {
+    background: rgba(12, 12, 15, 0.86);
+    backdrop-filter: blur(28px) saturate(120%);
+    -webkit-backdrop-filter: blur(28px) saturate(120%);
+    border: 1px solid var(--line-strong);
+  }
+
+  .hairline {
+    border-color: var(--line);
+  }
+
+  /* ── Type ─────────────────────────────────────────────────────
+     Two registers only: a tight display face for numbers and headlines,
+     and a small mono in caps for labels. The gap between them is the hierarchy. */
+
+  .display {
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+
+  .numeral {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+
+  .label {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-3);
+  }
+
+  .label-b {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-2);
+  }
+
+  /* ── Controls ─────────────────────────────────────────────── */
+
+  .field {
+    @apply w-full rounded-xl px-3.5 py-2.5 text-[13px] text-bone outline-none transition-all duration-200;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+  }
+  .field:focus {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.45);
+  }
+  .field:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full text-[12px] font-medium
+           transition-all duration-200;
+    padding: 9px 16px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Primary is a bone-white pill with a slow sheen — the CRED move. */
+  .btn-primary {
+    @apply btn relative overflow-hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #dedee2 100%);
+    color: #0a0a0c;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 34%;
+    transform: translateX(-160%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+    animation: sweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary:disabled {
+    opacity: 0.35;
+    transform: none;
+  }
+
+  .btn-ghost {
+    @apply btn;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: var(--text-2);
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.085);
+    color: var(--text);
+  }
+  .btn-ghost:disabled {
+    opacity: 0.35;
+  }
+
+  .btn-quiet {
+    @apply btn;
+    color: var(--text-3);
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .btn-quiet:hover {
+    color: var(--text);
+  }
+
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  /* ── Chips & indicators ───────────────────────────────────── */
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px];
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    color: var(--text-2);
+    letter-spacing: -0.005em;
+  }
+
+  .chip-mono {
+    @apply chip;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* A 5px dot is enough to carry a category. It does not need a coloured pill. */
+  .dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 99px;
+    flex: none;
+  }
+
+  /* ── Rows ─────────────────────────────────────────────────── */
+
+  .row {
+    @apply flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-200;
+  }
+  .row:hover {
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .divide-hair > * + * {
+    border-top: 1px solid rgba(255, 255, 255, 0.045);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scroll-x {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dragging {
+    box-shadow: 0 34px 70px -22px rgba(0, 0, 0, 0.95);
+    border-color: rgba(255, 255, 255, 0.22) !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .pb-safe {
+    padding-bottom: calc(var(--safe-b) + 0.5rem);
+  }
+  /* Tint helpers so indicator colour is always applied at a consistent, low intensity. */
+  .tint-bg {
+    background: color-mix(in srgb, var(--tint) 12%, transparent);
+  }
+  .tint-br {
+    border-color: color-mix(in srgb, var(--tint) 34%, transparent);
+  }
+  .tint-fg {
+    color: var(--tint);
+  }
+}
